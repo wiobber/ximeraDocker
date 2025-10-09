@@ -15,6 +15,11 @@ COPY siunitx.js node_modules/mathjax/extensions/TeX
 # replaces napa install
 RUN git clone https://github.com/tchapi/pagedown-bootstrap.git node_modules/pagedown-bootstrap 
 
+
+test 
+
+% kan vincent via hier reviewen? 
+% test test... gewoon in de code editor in de browser --> goed voor commentaar en voor schrijffouten 
 FROM node:12
 RUN apt-get update
 RUN apt-get install -y curl git libcurl4-gnutls-dev libgit2-dev libssl-dev

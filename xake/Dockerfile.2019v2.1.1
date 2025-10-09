@@ -1,5 +1,7 @@
 FROM texlive/texlive:TL2019-historic
 
+
+
 RUN apt-get update -y  # && apt-get upgrade -y
 
 # Build tools
@@ -56,7 +58,9 @@ ADD xake /root/go/src/github.com/ximeraproject/xake
 WORKDIR /root/go/src/github.com/ximeraproject/xake
 RUN go mod init
 RUN go mod tidy
-RUN go install . 
+RUN go install
+
+. 
 RUN ln -s /root/go/bin/xake /usr/bin/xake
 
 # Install node and MathJaxTest
@@ -89,3 +93,4 @@ RUN git config --global user.email "xake@xake.test"
 RUN git config --global --add safe.directory /code
 
 WORKDIR /code
+
